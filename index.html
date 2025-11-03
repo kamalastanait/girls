@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Luna Flower — свежие цветы с доставкой</title>
+
+  <!-- Bootstrap (для совместимости и будущих модалок) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Наш кастомный стиль (из прошлого шага) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- HEADER / NAV -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- brand -->
+      <div class="brand-block">
+        <img src="logo.jpg" alt="Luna Flora Logo" class="logo-image">
+        <div class="brand-text">
+          <div class="brand-name">Luna&nbsp;Flora</div>
+          <div class="brand-sub">доставка цветов в Астане</div>
+        </div>
+      </div>
+
+      <!-- nav -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active">Главная</a></li>
+          <li><a href="#popular" class="nav-link">Каталог</a></li>
+          <li><a href="#houseplants" class="nav-link">Комнатные</a></li>
+          <li><a href="offers.html" class="nav-link">Акции</a></li>
+          <li><a href="about.html" class="nav-link">О нас</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Корзина <span id="cart-count" class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- account / login -->
+      <div class="account-block">
+        <a href="login.html" class="btn-outline-sm">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-main container">
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero card-surface">
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Свежие букеты в течение <span class="accent">2 часов</span> по Астане
+    </h1>
+    <p class="hero-desc">
+      Авторские букеты, комнатные растения и сладкие боксы. Подпишем
+      открытку от вашего имени, доставим красиво и вовремя — без лишних
+      вопросов получателю.
+    </p>
+
+    <div class="hero-cta-row">
+      <a class="btn-primary-lg js-scroll-to" data-target="#popular">
+        Открыть каталог
+      </a>
+
+      <div class="delivery-note">
+        <div class="note-title">Доставка</div>
+        <div class="note-body">
+          По городу — фиксированная цена. За пределы города: +1000 тг.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Правая часть — букет Малиновый закат -->
+  <div class="hero-media">
+    <article class="product-card" style="max-width: 320px; margin: 0 auto;">
+      <div class="product-photo" style="padding: 0; border: none;">
+        <img 
+          src="https://cvetok24.kz/upload/resize_cache/webp/upload/iblock/c46/c4611f43fa784d26dd50b6cfdc3fe32c.webp" 
+          alt="Малиновый закат" 
+          style="width:100%; height:320px; object-fit:cover; border-radius: var(--radius-lg);"
+        >
+        <div class="ph-label" style="top:10px; left:10px;">Топ продаж</div>
+      </div>
+      <div class="product-info" style="text-align:center; padding: var(--space-md);">
+        <div class="product-name">Букет «Малиновый закат»</div>
+        <div class="product-desc">Пионовидные розы 25 шт + пионы</div>
+        <div class="product-price" style="margin-top:0.5rem;">20 000 тг</div>
+      </div>
+    </article>
+  </div>
+</section>
+    <!-- FEATURES STRIP -->
+    <section class="features-row">
+      <div class="feature-tile">
+        <div class="feature-emoji">⏱</div>
+        <div class="feature-main">Доставка за 2 часа</div>
+        <div class="feature-sub">Срочно? Мы доставим вне очереди за дополнительную плату.</div>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-emoji">🎀</div>
+        <div class="feature-main">Открытка бесплатно</div>
+        <div class="feature-sub">Пишем красивым почерком.</div>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-emoji">📷</div>
+        <div class="feature-main">Фото перед отправкой</div>
+        <div class="feature-sub">Вы видите, что мы везём.</div>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-emoji">💳</div>
+        <div class="feature-main">Любой способ оплаты</div>
+        <div class="feature-sub">Kaspi / карта / наличные.</div>
+      </div>
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+    <section id="popular" class="section-block">
+      <div class="section-head">
+        <h2 class="section-title">Популярно сейчас</h2>
+        <a class="section-link js-scroll-to" data-target="#houseplants">
+          Смотреть комнатные растения →
+        </a>
+      </div>
+
+      <div class="product-grid">
+              <!-- card 1 -->
+<article class="product-card">
+  <div class="product-photo">
+    <img src="https://cvetok24.kz/upload/resize_cache/webp/upload/iblock/c46/c4611f43fa784d26dd50b6cfdc3fe32c.webp" 
+         alt="Малиновый закат" style="width:100%; height:260px; object-fit:cover;">
+    <div class="ph-label">Топ продаж</div>
+  </div>
+  <div class="product-info">
+    <div class="product-name">Букет «Малиновый закат»</div>
+    <div class="product-desc">Пионовидные розы 25 шт + пионы</div>
+
+    <div class="product-bottom-row">
+      <div class="product-price">20000</div>
+
+      <!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+      <button class="btn-add-cart js-add-cart">В корзину</button>
+    </div>
+  </div>
+</article>
+
+<!-- card 2 -->
+<article class="product-card">
+  <div class="product-photo">
+    <img src="https://dubabah.club/uploads/posts/2023-01/1673610076_dubabah-club-p-krasivii-buket-pionov-instagram-2.jpg" alt="Пионы пастель" style="width:100%; height:260px; object-fit:cover;">
+    <div class="ph-label">Нежный</div>
+  </div>
+  <div class="product-info">
+    <div class="product-name">Пионы пастель</div>
+    <div class="product-desc">Сезонный букет с акцентом на объём, 30 шт</div>
+    <div class="product-bottom-row">
+      <div class="product-price">45 500 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+      <button class="btn-add-cart js-add-cart">В корзину</button>
+    </div>
+  </div>
+</article>
+
+ <!-- card 3 -->
+<article class="product-card">
+  <div class="product-photo">
+    <img src="https://zakazbuketov.kz/upload/resize_cache/webp/iblock/19b/19b60bc87b24a3508633ea8839748d21.webp" alt="Flower & Sweet Box" style="width:100%; height:260px; object-fit:cover;">
+    <div class="ph-label">+ шоколад</div>
+  </div>
+  <div class="product-info">
+    <div class="product-name">Flower & Sweet Box</div>
+    <div class="product-desc">Цветы + конфеты в одной композиции</div>
+    <div class="product-bottom-row">
+      <div class="product-price">8 200 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+      <button class="btn-add-cart js-add-cart">В корзину</button>
+    </div>
+  </div>
+</article>
+
+        <!-- card 4 -->
+<article class="product-card">
+  <div class="product-photo">
+    <img src="https://zarum.ru/uploads/posts/2024-10/1728904625_2c2b920c-72d5-4087-bf10-e90bb7009fee.jpeg" alt="Сборный букет Mix" style="width:100%; height:260px; object-fit:cover;">
+    <div class="ph-label">Подарок</div>
+  </div>
+  <div class="product-info">
+    <div class="product-name">Сборный букет Mix</div>
+    <div class="product-desc">Гортензия + Гвоздика + орхидея</div>
+    <div class="product-bottom-row">
+      <div class="product-price">10 800 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+      <button class="btn-add-cart js-add-cart">В корзину</button>
+    </div>
+  </div>
+</article>
+    </section>
+
+    <!-- HOUSEPLANTS / ROOM FLOWERS -->
+    <section id="houseplants" class="section-block">
+      <div class="section-head">
+        <h2 class="section-title">Комнатные растения</h2>
+        <a class="section-link" href="catalog.html">Перейти в каталог →</a>
+      </div>
+
+      <div class="product-grid">
+        <!-- plant 1 -->
+        <article class="product-card">
+  <div class="product-photo">
+    <img src="https://basket-22.wbbasket.ru/vol3786/part378682/378682976/images/c516x688/1.webp" alt="Фикус" style="width:100%; height:260px; object-fit:cover;">
+            <div class="ph-label">Легкий уход</div>
+            <div class="ph-name">Фикус</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Фикус в кашпо</div>
+            <div class="product-desc">Минимум заботы, красиво смотрится дома и в офисе.</div>
+            <div class="product-bottom-row">
+              <div class="product-price">5 000 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+              <button class="btn-add-cart js-add-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- plant 2 -->
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="https://florastore.com/cdn/shop/files/6717211_Productimage_02_SQ.jpg?v=1759885643&width=1080" alt="Сансевиерия" style="width:100%; height:260px; object-fit:cover;">
+            <div class="ph-label">Воздухоочиститель</div>
+            <div class="ph-name">Сансевиерия</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Сансевиерия «Змеиное растение»</div>
+            <div class="product-desc">Живёт даже у тех, кто забывчив.</div>
+            <div class="product-bottom-row">
+              <div class="product-price">4 200 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+              <button class="btn-add-cart js-add-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- plant 3 -->
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="https://cdn-st2.vigbo.com/u36020/47595/blog/3763559/5061694/66314451/1000-grad-art-87bdbecec8c411cf42c70007934e57c3.jpg" alt="Суккуленты" style="width:100%; height:260px; object-fit:cover;">
+            <div class="ph-label">Baby-size</div>
+            <div class="ph-name">Суккуленты</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Мини-суккулент в горшочке</div>
+            <div class="product-desc">Идеально для подарка на рабочий стол</div>
+            <div class="product-bottom-row">
+              <div class="product-price">1 900 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+              <button class="btn-add-cart js-add-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- plant 4 -->
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="https://botaniccraft.ru/wp-content/uploads/2020/10/botaniccraft.ru-25071119-kopiya.jpg" alt="Монстера" style="width:100%; height:260px; object-fit:cover;">
+            <div class="ph-label">Эстетика</div>
+            <div class="ph-name">Монстера</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Монстера молодая</div>
+            <div class="product-desc">То самое «растение из Pinterest».</div>
+            <div class="product-bottom-row">
+              <div class="product-price">7 500 тг</div>
+
+<!-- Мини-счётчик -->
+      <div class="quantity-control">
+        <button class="qty-btn minus">−</button>
+        <span class="qty-value">0</span>
+        <button class="qty-btn plus">+</button>
+      </div>
+
+              <button class="btn-add-cart js-add-cart">В корзину</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2 class="section-title">Отзывы клиентов</h2>
+        <div class="section-link">5.0★ / 250+ заказов</div>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-info">
+            <div class="product-name">Аружан</div>
+            <div class="product-desc">
+              «Сделали букет в нежно-розовых тонах для подруги на защиту диплома.
+              Курьер приехал вовремя, ещё и фото отправили перед выездом 💖»
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-info">
+            <div class="product-name">Диас</div>
+            <div class="product-desc">
+              «Я в командировке, заказал доставку девушке. Всё оформили вообще без меня,
+              записку подписали от моего имени. Она думала, это я сам всё продумал 😎»
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-info">
+            <div class="product-name">Маша</div>
+            <div class="product-desc">
+              «Решила закать комнатное растение - Монстера. Живая, не убитая, листья красивые. Цена соответствует качеству.».
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ / ACCORDION -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="section-link">нажми на вопрос</div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item card-surface">
+          <button class="faq-question js-faq-toggle">
+            Будет ли показываться цена букета получателю?
+          </button>
+          <div class="faq-answer">
+            Нет. Чек и детали оплаты отправляем только заказчику в WhatsApp.
+          </div>
+        </div>
+
+        <div class="faq-item card-surface">
+          <button class="faq-question js-faq-toggle">
+            Можно ли заказать на конкретное время?
+          </button>
+          <div class="faq-answer">
+            Конечно. В форме оформления заказа вы указываете желаемое время,
+            мы подтверждаем и приезжаем именно в этот момент.
+          </div>
+        </div>
+
+        <div class="faq-item card-surface">
+          <button class="faq-question js-faq-toggle">
+            Делаете фото букета перед доставкой?
+          </button>
+          <div class="faq-answer">
+            Да, мы отправляем фото готового букета перед тем, как курьер выезжает.
+            Чтобы вы видели, что всё устраивает.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO SIGNUP -->
+    <section class="promo card-surface">
+      <div class="promo-left">
+        <div class="promo-eyebrow">−10% первой покупке</div>
+        <div class="promo-title">
+          Создай аккаунт и получи персональную скидку
+        </div>
+        <div class="promo-text">
+          А ещё напомним о важной дате заранее 💌  
+          (дни рождения, годовщины, 8 марта, Наурыз...)
+        </div>
+      </div>
+      <div class="promo-right">
+        <a href="login.html" class="btn-primary-lg">Хочу скидку!</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 class="footer-title">Luna Flora</h4>
+        <p class="footer-text">
+         Дарим улыбку и создаем моменты!
+        
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Контакты</h4>
+        <p class="footer-text">
+          г. Астана, ул. Цветочная 5<br />
+          +7 (777) 123-45-67<br />
+          Ежедневно 24/7
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Мы в соцсетях</h4>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-title">Навигация</h4>
+        <ul class="footer-links">
+          <li><a class="js-scroll-to" data-target="#popular">Каталог</a></li>
+          <li><a class="js-scroll-to" data-target="#houseplants">Комнатные растения</a></li>
+          <li><a href="cart.html">Корзина</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Luna Flowers 🌙. Всё по любви.
+    </div>
+  </footer>
+
+  <!-- ====== JS ====== -->
+  <script>
+  // ------- ЛОГИКА КОРЗИНЫ -------
+  const cartBadgeEl = document.getElementById('cart-count');
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  // обновление бейджа корзины в шапке
+  function updateCartBadge() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartBadgeEl.textContent = totalItems;
+  }
+
+  // сохранить корзину
+  function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+
+  // добавить товар в корзину
+  function addToCart(name, price, img, quantity) {
+    if (quantity <= 0) return; // нельзя добавить 0
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.quantity += quantity;
+    } else {
+      cart.push({ name, price, img, quantity });
+    }
+    saveCart();
+  }
+
+  // обработка счетчиков
+  document.querySelectorAll('.product-card').forEach(card => {
+    const qtyValue = card.querySelector('.qty-value');
+    const plusBtn = card.querySelector('.plus');
+    const minusBtn = card.querySelector('.minus');
+    const addBtn = card.querySelector('.js-add-cart');
+
+    let count = 0;
+
+    plusBtn?.addEventListener('click', () => {
+      count++;
+      qtyValue.textContent = count;
+    });
+
+    minusBtn?.addEventListener('click', () => {
+      if (count > 0) {
+        count--;
+        qtyValue.textContent = count;
+      }
+    });
+
+    addBtn?.addEventListener('click', () => {
+      const name = card.querySelector('.product-name').textContent.trim();
+      const priceText = card.querySelector('.product-price').textContent.replace(/[^\d]/g, '');
+      const price = parseInt(priceText);
+      const img = card.querySelector('img').src;
+
+      addToCart(name, price, img, count);
+      count = 0;
+      qtyValue.textContent = '0';
+
+      // анимация кнопки
+      addBtn.classList.add('added');
+      setTimeout(() => addBtn.classList.remove('added'), 300);
+    });
+  });
+
+  updateCartBadge();
+
+  // ------- ПЛАВНЫЙ СКРОЛЛ -------
+  function smoothScrollTo(targetSelector) {
+    const block = document.querySelector(targetSelector);
+    if (!block) return;
+    block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('.js-scroll-to').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = link.getAttribute('data-target');
+      if (target) smoothScrollTo(target);
+    });
+  });
+
+  // ------- FAQ АККОРДЕОН -------
+  document.querySelectorAll('.js-faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      answer.classList.toggle('faq-open');
+    });
+  });
+</script>
+
+  <!-- Bootstrap JS (если захочешь модалки/дропдауны позже) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

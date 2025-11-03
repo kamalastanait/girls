@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Регистрация — Luna Flora</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <img src="logo.jpg" alt="Luna Flora Logo" class="logo-image">
+        <div class="brand-text">
+          <div class="brand-name">Luna&nbsp;Flora</div>
+          <div class="brand-sub">доставка цветов в Астане</div>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="offers.html" class="nav-link">Акции</a></li>
+          <li><a href="about.html" class="nav-link">О нас</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li><a href="cart.html" class="nav-link">Корзина</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <section class="section-block card-surface" style="max-width:480px;margin:0 auto;padding:2.5rem;text-align:center;">
+      <h2 class="section-title" style="font-size:1.6rem;margin-bottom:1rem;">Регистрация</h2>
+      <form id="registerForm" style="display:grid;gap:1rem;margin-top:1rem;">
+        <input id="regName" type="text" placeholder="Имя и фамилия" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+        <span id="nameError" style="color:var(--accent-secondary);font-size:0.9rem;display:none;">Некорректно введено</span>
+
+        <input id="regEmail" type="email" placeholder="example@buqet.com" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+        <span id="emailError" style="color:var(--accent-secondary);font-size:0.9rem;display:none;">Некорректно введено</span>
+
+        <input id="regPhone" type="tel" placeholder="+7 (777) 123-45-67" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+        <span id="phoneError" style="color:var(--accent-secondary);font-size:0.9rem;display:none;">Некорректно введено</span>
+
+        <input id="regBirth" type="date" placeholder="Birthday" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+
+        <input id="regPassword" type="password" placeholder="Придумайте пароль" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+
+        <button type="submit" class="btn-primary-lg" style="margin-top:0.5rem;">Зарегистрироваться</button>
+      </form>
+      <p class="hero-desc" style="margin-top:1.2rem;text-align:center;">
+        Уже есть аккаунт?
+        <a href="login.html" style="color:var(--accent-main);font-weight:600;text-decoration:none;">Войти</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2025 Luna Flowers 🌙</div>
+  </footer>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      let valid = true;
+      const name = document.getElementById("regName");
+      const email = document.getElementById("regEmail");
+      const phone = document.getElementById("regPhone");
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const phoneError = document.getElementById("phoneError");
+
+      // Проверка имени (первая буква заглавная)
+      if (!/^[A-ZА-ЯЁ][a-zа-яё]+\s[A-ZА-ЯЁ][a-zа-яё]+$/.test(name.value.trim())) {
+        nameError.style.display = "block"; valid = false;
+      } else nameError.style.display = "none";
+
+      // Проверка e-mail
+      if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.value.trim())) {
+        emailError.style.display = "block"; valid = false;
+      } else emailError.style.display = "none";
+
+      // Проверка телефона
+      if (!/^\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}$/.test(phone.value.trim())) {
+        phoneError.style.display = "block"; valid = false;
+      } else phoneError.style.display = "none";
+
+      if (!valid) {
+        e.preventDefault();
+      } else {
+        alert("Регистрация успешна 🌸 Добро пожаловать!");
+      }
+    });
+  </script>
+</body>
+</html>

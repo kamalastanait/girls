@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Корзина — Luna Flora</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cart-page {
+      max-width: 850px;
+      margin: 3rem auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-xl);
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      background-color: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cart-info {
+      flex: 1;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .cart-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .cart-qty,
+    .cart-price {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .remove-btn {
+      background-color: var(--bg-card-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      color: var(--accent-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .remove-btn:hover {
+      box-shadow: 0 0 12px 2px rgba(197, 91, 255, 0.5);
+      transform: scale(0.97);
+      border-color: var(--accent-main);
+    }
+
+    .cart-total {
+      text-align: right;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .empty-cart {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text-soft);
+      padding: 2rem 0;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-xl);
+    }
+
+    .btn-clear,
+    .btn-order {
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      padding: 0.7rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear {
+      background-color: var(--bg-card-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-clear:hover {
+      border-color: var(--accent-main);
+      color: var(--accent-main);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-order {
+      background: linear-gradient(
+        90deg,
+        var(--accent-main) 0%,
+        var(--accent-secondary) 100%
+      );
+      border: none;
+      color: var(--text-on-accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-order:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* стиль логотипа */
+    .logo-image {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <img src="logo.jpg" alt="Luna Flora Logo" class="logo-image" />
+        <div class="brand-text">
+          <div class="brand-name">Luna&nbsp;Flora</div>
+          <div class="brand-sub">доставка цветов в Астане</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="offers.html" class="nav-link">Акции</a></li>
+          <li><a href="about.html" class="nav-link">О нас</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li><a href="cart.html" class="nav-link active">Корзина</a></li>
+        </ul>
+      </nav>
+
+      <div class="account-block">
+        <a href="login.html" class="btn-outline-sm">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page container">
+    <h2 style="text-align:center; margin-bottom:1.5rem;">🛒 Ваша корзина</h2>
+
+    <div class="cart-items"></div>
+
+    <div class="cart-total">Итого: <span id="cart-total">0</span> тг</div>
+
+    <div class="cart-actions">
+      <button class="btn-clear">Очистить корзину</button>
+      <a href="index.html" class="btn-order">Продолжить покупки</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2025 Luna Flowers 🌙</div>
+  </footer>
+
+  <script>
+    const cartContainer = document.querySelector('.cart-items');
+    const totalEl = document.getElementById('cart-total');
+    const clearBtn = document.querySelector('.btn-clear');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartContainer.innerHTML = '';
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<div class="empty-cart">Корзина пуста 🌸</div>';
+        totalEl.textContent = '0';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const itemEl = document.createElement('div');
+        itemEl.classList.add('cart-item');
+        itemEl.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" style="width:80px; height:80px; object-fit:cover; border-radius:var(--radius-sm);">
+          <div class="cart-info">
+            <div class="cart-name">${item.name}</div>
+            <div class="cart-qty">Количество: ${item.quantity}</div>
+            <div class="cart-price">Цена: ${item.price * item.quantity} тг</div>
+            <button class="remove-btn" data-index="${index}">Удалить</button>
+          </div>
+        `;
+        cartContainer.appendChild(itemEl);
+        total += item.price * item.quantity;
+      });
+
+      totalEl.textContent = total;
+    }
+
+    cartContainer.addEventListener('click', e => {
+      if (e.target.classList.contains('remove-btn')) {
+        const index = e.target.dataset.index;
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (confirm('Очистить корзину полностью?')) {
+        cart = [];
+        localStorage.removeItem('cart');
+        renderCart();
+      }
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

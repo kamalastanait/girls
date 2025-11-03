@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Вход — Luna Flora</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <img src="logo.jpg" alt="Luna Flora Logo" class="logo-image">
+        <div class="brand-text">
+          <div class="brand-name">Luna&nbsp;Flora</div>
+          <div class="brand-sub">доставка цветов в Астане</div>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="offers.html" class="nav-link">Акции</a></li>
+          <li><a href="about.html" class="nav-link">О нас</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+          <li><a href="cart.html" class="nav-link">Корзина</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <section class="section-block card-surface" style="max-width:420px;margin:0 auto;padding:2rem;text-align:center;">
+      <h2 class="section-title" style="font-size:1.6rem;margin-bottom:1rem;">Вход в аккаунт</h2>
+      <form id="loginForm" style="display:grid;gap:1rem;margin-top:1rem;">
+        <div style="display:grid;gap:0.3rem;">
+          <input id="loginEmail" type="email" placeholder="example@bucket.com" required
+            style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                   background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+          <span id="emailError" style="color:var(--accent-secondary);font-size:0.9rem;display:none;">Некорректно введено</span>
+        </div>
+        <input type="password" placeholder="Пароль" required
+          style="padding:14px 16px;font-size:1rem;border:1px solid var(--border-soft);border-radius:var(--radius-md);
+                 background-color:var(--bg-card-soft);color:var(--text-main);box-shadow:var(--shadow-card);outline:none;">
+        <button type="submit" class="btn-primary-lg" style="margin-top:0.5rem;">Войти</button>
+      </form>
+      <p class="hero-desc" style="margin-top:1.2rem;text-align:center;">
+        Нет аккаунта?
+        <a href="register.html" style="color:var(--accent-main);font-weight:600;text-decoration:none;">Зарегистрироваться</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2025 Luna Flowers 🌙</div>
+  </footer>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      const email = document.getElementById("loginEmail");
+      const error = document.getElementById("emailError");
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(email.value.trim())) {
+        e.preventDefault();
+        error.style.display = "block";
+        email.style.borderColor = "var(--accent-secondary)";
+      } else {
+        error.style.display = "none";
+        alert("Добро пожаловать 🌸");
+      }
+    });
+  </script>
+</body>
+</html>

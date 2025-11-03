@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Контакты — Luna Flora</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <img src="logo.jpg" alt="Luna Flora Logo" class="logo-image">
+        <div class="brand-text">
+          <div class="brand-name">Luna&nbsp;Flora</div>
+          <div class="brand-sub">доставка цветов в Астане</div>
+        </div>
+      </div>
+      <!-- навигация -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="offers.html" class="nav-link">Акции</a></li>
+          <li><a href="about.html" class="nav-link">О нас</a></li>
+          <li><a href="contacts.html" class="nav-link active">Контакты</a></li>
+          <li>
+            <a href="cart.html" class="nav-link cart-link">
+              Корзина <span id="cart-count" class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="account-block">
+        <a href="login.html" class="btn-outline-sm">Войти</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <section class="section-block card-surface" style="padding: 2rem 2.5rem; text-align: center;">
+      <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1rem;">Свяжитесь с нами 💐</h2>
+      <div style="display: grid; gap: 0.4rem; font-size: 1.05rem; color: var(--text-soft);">
+        <p>г. Астана, ул. Цветочная 5</p>
+        <p><strong>Телефон:</strong> <a href="tel:+77771234567" style="color: var(--accent-main); text-decoration: none;">+7 (777) 123-45-67</a></p>
+        <p><strong>E-mail:</strong> <a href="mailto:hello@luna-flora.kz" style="color: var(--accent-main); text-decoration: none;">hello@luna-flora.kz</a></p>
+        <p>Мы работаем ежедневно <strong>24/7</strong></p>
+      </div>
+    </section>
+
+    <section class="section-block card-surface" style="padding: 2.5rem 2.5rem;">
+      <h3 class="section-title" style="text-align: center; font-size: 1.3rem;">Форма обратной связи</h3>
+      <form id="contactForm" style="margin-top: 1.5rem; display: grid; gap: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        
+        <div style="display: grid; gap: 0.4rem;">
+          <input type="text" id="name" placeholder="Example of Name" required
+            style="padding: 14px 16px; font-size: 1rem; border: 1px solid var(--border-soft);
+                   border-radius: var(--radius-md); background-color: var(--bg-card-soft);
+                   color: var(--text-main); box-shadow: var(--shadow-card); outline: none;">
+          <span id="nameError" style="color: var(--accent-secondary); font-size: 0.9rem; display: none;">Введено некорректно</span>
+        </div>
+
+        <div style="display: grid; gap: 0.4rem;">
+          <input type="email" id="email" placeholder="example@bucket.com" required
+            style="padding: 14px 16px; font-size: 1rem; border: 1px solid var(--border-soft);
+                   border-radius: var(--radius-md); background-color: var(--bg-card-soft);
+                   color: var(--text-main); box-shadow: var(--shadow-card); outline: none;">
+          <span id="emailError" style="color: var(--accent-secondary); font-size: 0.9rem; display: none;">Введено некорректно</span>
+        </div>
+
+        <textarea id="message" placeholder="Ваше сообщение" required
+          style="padding: 14px 16px; font-size: 1rem; border: 1px solid var(--border-soft);
+                 border-radius: var(--radius-md); background-color: var(--bg-card-soft);
+                 color: var(--text-main); box-shadow: var(--shadow-card);
+                 height: 140px; resize: vertical; outline: none;"></textarea>
+
+        <button type="submit" class="btn-primary-lg" style="margin-top: 0.5rem; font-size: 1rem;">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">© 2025 Luna Flowers 🌙</div>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+
+      let valid = true;
+
+      // Проверка имени — первая буква должна быть заглавной
+      const nameValue = nameInput.value.trim();
+      if (!/^[A-ZА-ЯЁ][a-zа-яё\s'-]*$/.test(nameValue)) {
+        nameError.style.display = "block";
+        valid = false;
+      } else {
+        nameError.style.display = "none";
+      }
+
+      // Проверка e-mail
+      const emailValue = emailInput.value.trim();
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(emailValue)) {
+        emailError.style.display = "block";
+        valid = false;
+      } else {
+        emailError.style.display = "none";
+      }
+
+      // Блокировка отправки при ошибках
+      if (!valid) {
+        event.preventDefault();
+      } else {
+        alert("Спасибо! Ваше сообщение отправлено 🌷");
+      }
+    });
+  </script>
+</body>
+</html>
